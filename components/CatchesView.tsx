@@ -57,120 +57,131 @@ export default function CatchesView() {
   return (
     <div
       style={{
-        padding: 16,
-        maxWidth: 960,
-        margin: "0 auto",
+        padding: 30,
+        maxWidth: 1400,
+        margin: "30px auto",
         border: "1px solid #6e6e6e",
         borderRadius: 8,
+        background: "rgba(255, 255, 255, 0.9)",
+        display: "flex",
+        flexDirection: "row",
+        gap: 50,
       }}
     >
-      {readOnly ? (
+      {/* {readOnly ? (
         <p>현재 조회 전용 모드입니다.</p>
       ) : (
         <CatchForm
           species={species}
           onCreated={() => loadPage(1, true, filter)}
         />
-      )}
+      )} */}
+      <CatchForm
+        species={species}
+        readOnly={readOnly}
+        onCreated={() => loadPage(1, true, filter)}
+      />
 
       {error && (
         <p role="alert" style={{ color: "crimson" }}>
           {error}
         </p>
       )}
+      <div>
+        <label className="field" style={{ maxWidth: 240, marginBottom: 16 }}>
+          어종 필터
+          <select
+            value={filter}
+            onChange={(e) => {
+              const v = e.target.value;
+              setFilter(v);
+              loadPage(1, true, v);
+            }}
+          >
+            <option value="">전체</option>
+            {species.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+            <option value="unknown">어종 미상</option>
+          </select>
+        </label>
 
-      <label className="field" style={{ maxWidth: 240, marginBottom: 16 }}>
-        어종 필터
-        <select
-          value={filter}
-          onChange={(e) => {
-            const v = e.target.value;
-            setFilter(v);
-            loadPage(1, true, v);
-          }}
-        >
-          <option value="">전체</option>
-          {species.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
-          ))}
-          <option value="unknown">어종 미상</option>
-        </select>
-      </label>
-
-      {items.length === 0 ? (
-        <p>아직 기록이 없습니다.</p>
-      ) : (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-            gap: 12,
-          }}
-        >
-          {items.map((item) => {
-            const cover = item.photos[0];
-            const warnings = getWarnings(item);
-            return (
-              <button
-                key={item.id}
-                onClick={() => setSelected(item)}
-                style={{
-                  padding: 0,
-                  border: "1px solid #ddd",
-                  background: "none",
-                  color: "inherit",
-                  cursor: "pointer",
-                  textAlign: "left",
-                }}
-              >
-                {cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={cover.thumbUrl}
-                    alt={item.species_name ?? "조과 사진"}
-                    style={{
-                      width: "100%",
-                      aspectRatio: "1 / 1",
-                      objectFit: "cover",
-                      display: "block",
-                    }}
-                  />
-                ) : (
-                  <div
-                    style={{
-                      aspectRatio: "1 / 1",
-                      display: "grid",
-                      placeItems: "center",
-                    }}
-                  >
-                    사진 없음
-                  </div>
-                )}
-                <div style={{ padding: 8 }}>
-                  <strong>{item.species_name ?? "어종 미상"}</strong>
-                  <div style={{ fontSize: 12 }}>
-                    {item.caught_at}
-                    {item.photos.length > 1
-                      ? ` · 사진 ${item.photos.length}장`
-                      : ""}
-                  </div>
-                  {warnings.length > 0 && (
-                    <div style={{ fontSize: 12, color: "crimson" }}>
-                      {warnings
-                        .map((w) =>
-                          w.kind === "size" ? "금지체장 미만" : "금어기",
-                        )
-                        .join(" · ")}
+        {items.length === 0 ? (
+          <p>아직 기록이 없습니다.</p>
+        ) : (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
+              gap: 12,
+              width: 950,
+            }}
+          >
+            {items.map((item) => {
+              const cover = item.photos[0];
+              const warnings = getWarnings(item);
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setSelected(item)}
+                  style={{
+                    padding: 0,
+                    border: "1px solid #ddd",
+                    background: "none",
+                    color: "inherit",
+                    cursor: "pointer",
+                    textAlign: "left",
+                  }}
+                >
+                  {cover ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={cover.thumbUrl}
+                      alt={item.species_name ?? "조과 사진"}
+                      style={{
+                        width: "100%",
+                        aspectRatio: "1 / 1",
+                        objectFit: "cover",
+                        display: "block",
+                      }}
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        aspectRatio: "1 / 1",
+                        display: "grid",
+                        placeItems: "center",
+                      }}
+                    >
+                      사진 없음
                     </div>
                   )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      )}
+                  <div style={{ padding: 8 }}>
+                    <strong>{item.species_name ?? "어종 미상"}</strong>
+                    <div style={{ fontSize: 12 }}>
+                      {item.caught_at}
+                      {item.photos.length > 1
+                        ? ` · 사진 ${item.photos.length}장`
+                        : ""}
+                    </div>
+                    {warnings.length > 0 && (
+                      <div style={{ fontSize: 12, color: "crimson" }}>
+                        {warnings
+                          .map((w) =>
+                            w.kind === "size" ? "금지체장 미만" : "금어기",
+                          )
+                          .join(" · ")}
+                      </div>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {hasMore && (
         <button

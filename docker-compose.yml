@@ -3,8 +3,6 @@ services:
     image: mysql:8.0
     container_name: fishing-db
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:3306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       MYSQL_DATABASE: ${DB_NAME}
@@ -14,7 +12,7 @@ services:
       LANG: C.UTF-8
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     ports:
-      - "3307:3306"   # 로컬 개발용. EC2 배포 때는 제거할 것
+      - "3307:3306" # 로컬 개발용. EC2 배포 때는 제거할 것
     volumes:
       - db_data:/var/lib/mysql
       - ./db/init:/docker-entrypoint-initdb.d

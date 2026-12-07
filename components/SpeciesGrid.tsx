@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useState } from 'react';
-import { AgGridReact } from 'ag-grid-react';
+import { useCallback, useEffect, useState } from "react";
+import { AgGridReact } from "ag-grid-react";
 import {
   AllCommunityModule,
   ModuleRegistry,
   type CellValueChangedEvent,
   type ColDef,
   type ValueParserParams,
-} from 'ag-grid-community';
+} from "ag-grid-community";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -23,28 +23,48 @@ type Species = {
 
 // 빈 칸이면 null로 바꿔서 서버에 보냄
 const toNullableText = (p: ValueParserParams) => {
-  const v = typeof p.newValue === 'string' ? p.newValue.trim() : p.newValue;
-  return v === '' || v == null ? null : v;
+  const v = typeof p.newValue === "string" ? p.newValue.trim() : p.newValue;
+  return v === "" || v == null ? null : v;
 };
 
 const toNullableNumber = (p: ValueParserParams) => {
-  if (p.newValue === '' || p.newValue == null) return null;
+  if (p.newValue === "" || p.newValue == null) return null;
   const n = Number(p.newValue);
   return Number.isNaN(n) ? p.oldValue : n; // 숫자가 아니면 원래 값 유지
 };
 
 const columnDefs: ColDef<Species>[] = [
-  { field: 'id', headerName: 'ID', editable: false, maxWidth: 90 },
-  { field: 'name', headerName: '어종명' },
-  { field: 'closed_start', headerName: '금어기 시작 (MM-DD)', valueParser: toNullableText },
-  { field: 'closed_end', headerName: '금어기 종료 (MM-DD)', valueParser: toNullableText },
   {
-    field: 'min_length_cm',
-    headerName: '금지체장(cm)',
-    valueParser: toNullableNumber,
-    filter: 'agNumberColumnFilter',
+    field: "id",
+    headerName: "ID",
+    editable: false,
+    maxWidth: 90,
   },
-  { field: 'length_type', headerName: '측정 기준', valueParser: toNullableText },
+  { field: "name", headerName: "어종명", maxWidth: 220 },
+  {
+    field: "closed_start",
+    headerName: "금어기 시작(MM-DD)",
+    valueParser: toNullableText,
+    // 가로 길이 설정
+    maxWidth: 220,
+  },
+  {
+    field: "closed_end",
+    headerName: "금어기 종료 (MM-DD)",
+    valueParser: toNullableText,
+    maxWidth: 220,
+  },
+  {
+    field: "min_length_cm",
+    headerName: "금지체장(cm)",
+    valueParser: toNullableNumber,
+    filter: "agNumberColumnFilter",
+  },
+  {
+    field: "length_type",
+    headerName: "측정 기준",
+    valueParser: toNullableText,
+  },
 ];
 
 export default function SpeciesGrid() {
@@ -52,7 +72,7 @@ export default function SpeciesGrid() {
   const [message, setMessage] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const res = await fetch('/api/species');
+    const res = await fetch("/api/species");
     setRows(await res.json());
   }, []);
 
@@ -67,8 +87,8 @@ export default function SpeciesGrid() {
 
       try {
         const res = await fetch(`/api/species/${e.data.id}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ [field]: e.newValue }),
         });
         if (res.ok) {
@@ -76,27 +96,32 @@ export default function SpeciesGrid() {
           return;
         }
         const err = await res.json().catch(() => ({}));
-        setMessage(err.error ?? '저장에 실패했습니다');
+        setMessage(err.error ?? "저장에 실패했습니다");
       } catch {
-        setMessage('서버에 연결할 수 없습니다');
+        setMessage("서버에 연결할 수 없습니다");
       }
       await load(); // 실패하면 서버의 값으로 되돌림
     },
-    [load]
+    [load],
   );
 
   return (
     <div>
       {message && (
-        <p role="alert" style={{ color: 'crimson' }}>
+        <p role="alert" style={{ color: "crimson" }}>
           {message}
         </p>
       )}
-      <div style={{ height: 500 }}>
+      <div style={{ height: 700, marginTop: 20 }} className="ag-theme-alpine">
         <AgGridReact<Species>
           rowData={rows}
           columnDefs={columnDefs}
-          defaultColDef={{ flex: 1, minWidth: 120, filter: true, editable: true }}
+          defaultColDef={{
+            flex: 1,
+            minWidth: 120,
+            filter: true,
+            editable: true,
+          }}
           getRowId={(p) => String(p.data.id)}
           onCellValueChanged={onCellValueChanged}
         />

@@ -11,9 +11,11 @@ const today = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD
 export default function CatchForm({
   species,
   onCreated,
+  readOnly,
 }: {
   species: SpeciesOption[];
   onCreated: () => void;
+  readOnly: boolean;
 }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,12 +58,18 @@ export default function CatchForm({
   return (
     <form onSubmit={handleSubmit} className="form">
       <label className="field">
-        잡은 날
-        <input type="date" name="caught_at" defaultValue={today()} required />
+        잡은 날1
+        <input
+          type="date"
+          name="caught_at"
+          defaultValue={today()}
+          required
+          disabled={readOnly}
+        />
       </label>
       <label className="field">
         어종
-        <select name="species_id" defaultValue="">
+        <select name="species_id" defaultValue="" disabled={readOnly}>
           <option value="">(모름)</option>
           {species.map((s) => (
             <option key={s.id} value={s.id}>
@@ -72,15 +80,27 @@ export default function CatchForm({
       </label>
       <label className="field">
         크기(cm)
-        <input type="number" name="length_cm" step="0.1" min="0" max="999.9" />
+        <input
+          type="number"
+          name="length_cm"
+          step="0.1"
+          min="0"
+          max="999.9"
+          disabled={readOnly}
+        />
       </label>
       <label className="field">
         장소
-        <input type="text" name="location" maxLength={100} />
+        <input
+          type="text"
+          name="location"
+          maxLength={100}
+          disabled={readOnly}
+        />
       </label>
       <label className="field">
         메모
-        <textarea name="memo" maxLength={2000} rows={3} />
+        <textarea name="memo" maxLength={2000} rows={3} disabled={readOnly} />
       </label>
       <label className="field">
         사진 (최대 10장, 장당 10MB)
@@ -89,6 +109,7 @@ export default function CatchForm({
           name="photos"
           accept="image/jpeg,image/png,image/webp"
           multiple
+          disabled={readOnly}
         />
       </label>
       {error && (
@@ -96,9 +117,17 @@ export default function CatchForm({
           {error}
         </p>
       )}
-      <button type="submit" className="btn" disabled={submitting}>
-        {submitting ? "저장 중..." : "기록 저장"}
-      </button>
+      {readOnly ? (
+        <p style={{ color: "crimson" }}>
+          현재 조회 전용 모드입니다.
+          <br />
+          저장버튼은 비활성화되어 있습니다.
+        </p>
+      ) : (
+        <button type="submit" className="btn" disabled={submitting}>
+          {submitting ? "저장 중..." : "기록 저장"}
+        </button>
+      )}
     </form>
   );
 }

@@ -66,7 +66,7 @@ export default function AreaMap() {
       const L: LeafletModule = await import("leaflet");
       if (cancelled) return;
 
-      const map = L.map(el).setView([36.38, 127.53], 14);
+      const map = L.map(el).setView([36.38, 127.53], 18);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution:
@@ -163,7 +163,7 @@ export default function AreaMap() {
 
       <div
         ref={containerRef}
-        style={{ width: 500, height: 680, isolation: "isolate" }}
+        style={{ width: 900, height: 680, isolation: "isolate" }}
       />
 
       {selected && (
