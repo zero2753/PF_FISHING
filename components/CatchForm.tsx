@@ -58,7 +58,7 @@ export default function CatchForm({
   return (
     <form onSubmit={handleSubmit} className="form">
       <label className="field">
-        잡은 날1
+        잡은 날
         <input
           type="date"
           name="caught_at"

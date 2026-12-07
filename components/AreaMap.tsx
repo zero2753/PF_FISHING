@@ -66,9 +66,9 @@ export default function AreaMap() {
       const L: LeafletModule = await import("leaflet");
       if (cancelled) return;
 
-      const map = L.map(el).setView([36.38, 127.53], 18);
+      const map = L.map(el).setView([36.38, 127.53], 12);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
+        maxZoom: 14,
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);

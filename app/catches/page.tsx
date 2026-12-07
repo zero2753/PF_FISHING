@@ -13,7 +13,7 @@ export default function CatchesPage() {
           fontWeight: "bold",
         }}
       >
-        조과 기록
+        조과 기록(Form)
       </h1>
       <p>
         조과 기록을 관리 하기 위해 웹에서 form을 작성하고, 이미지를 추가하여
