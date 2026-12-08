@@ -38,7 +38,24 @@ export default function Home() {
         }}
       >
         {/* <p>작업툴</p> */}
-        <div style={{ display: "flex", flexDirection: "row", gap: 20 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            gap: 20,
+            alignItems: "center",
+          }}
+        >
+          <h2
+            className="font_box"
+            style={{
+              fontSize: 25,
+              backgroundColor: "#14213d",
+              color: "#fff",
+            }}
+          >
+            작 업 툴
+          </h2>
           {toolList.map((tool, index) => (
             <div className="font_box" key={index + 1}>
               <h3>{tool.name}</h3>

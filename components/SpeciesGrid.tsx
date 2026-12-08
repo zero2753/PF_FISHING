@@ -19,6 +19,7 @@ type Species = {
   closed_end: string | null;
   min_length_cm: number | null;
   length_type: string | null;
+  notes: string | null;
 };
 
 // 빈 칸이면 null로 바꿔서 서버에 보냄
@@ -63,6 +64,11 @@ const columnDefs: ColDef<Species>[] = [
   {
     field: "length_type",
     headerName: "측정 기준",
+    valueParser: toNullableText,
+  },
+  {
+    field: "notes",
+    headerName: "비고",
     valueParser: toNullableText,
   },
 ];
