@@ -68,7 +68,7 @@ export default function AreaMap() {
 
       const map = L.map(el).setView([36.38, 127.53], 12);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 14,
+        maxZoom: 15,
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);

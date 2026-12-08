@@ -17,12 +17,14 @@ export default function NavBar() {
     <nav
       style={{
         display: "flex",
-        gap: 16,
+        gap: 25,
         padding: "18px 24px",
         borderBottom: "1px solid #ddd",
         boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
         fontFamily: "Arial",
-        fontSize: 20,
+        fontSize: 25,
+        // justifyContent: "center",
+        backgroundColor: "rgba(255, 255, 255, 0.5)",
       }}
     >
       {navItems.map((item) => {
@@ -32,7 +34,11 @@ export default function NavBar() {
           <Link
             key={item.href}
             href={item.href}
-            style={{ fontWeight: active ? 700 : 400 }}
+            style={{
+              fontWeight: active ? 700 : 400,
+              color: active ? "#14213d" : "#000",
+              borderBottom: active ? "4px solid #14213d" : "none",
+            }}
           >
             {item.label}
           </Link>
